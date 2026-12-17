@@ -4,6 +4,7 @@ services:
     name: war-atlas-api
     runtime: docker
     plan: free
+    region: frankfurt
     rootDir: backend
     dockerfilePath: ./Dockerfile
     healthCheckPath: /actuator/health
