@@ -1,0 +1,11 @@
+# build
+backend/build/
+backend/.gradle/
+# ide
+.idea/
+*.iml
+.vscode/
+# secrets
+.env
+# os
+.DS_Store

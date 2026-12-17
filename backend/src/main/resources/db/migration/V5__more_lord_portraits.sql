@@ -1,0 +1,4 @@
+-- Портреты лордів, доданих у V4 (rutte, netanyahu) — файли вже лежать
+-- у frontend/assets/portraits/styled/, самі акаунти без portrait_* були заведені раніше.
+UPDATE actor SET portrait_path = 'assets/portraits/styled/rutte.webp', portrait_source_url = 'https://commons.wikimedia.org/wiki/File:Mark_Rutte,_23.03.23_(cropped).jpg', portrait_author = 'European Commission (Christophe Licoppe)', portrait_license = 'CC BY 4.0', portrait_license_url = 'https://creativecommons.org/licenses/by/4.0', portrait_modified = TRUE WHERE id = 'rutte';
+UPDATE actor SET portrait_path = 'assets/portraits/styled/netanyahu.webp', portrait_source_url = 'https://commons.wikimedia.org/wiki/File:Benjamin_Netanyahu,_February_2023.jpg', portrait_author = 'Avi Ohayon', portrait_license = 'CC BY-SA 3.0', portrait_license_url = 'https://creativecommons.org/licenses/by-sa/3.0', portrait_modified = TRUE WHERE id = 'netanyahu';

@@ -1,0 +1,46 @@
+services:
+  db:
+    # postgis/postgis публикуется под amd64. На Mac с Apple Silicon идет через эмуляцию, для разработки нормально.
+    # На ARM-сервере (Hetzner CAX) заменить на мультиарх образ, например imresamu/postgis:17-3.5, и убрать platform.
+    image: postgis/postgis:17-3.5
+    platform: linux/amd64
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5433:5432"   # 5433 на хосте: 5432 может быть занят другим Postgres
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build: ./backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/${POSTGRES_DB}
+      DB_USER: ${POSTGRES_USER}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "8080:8080"
+
+  web:
+    # Фронт: статические файлы из ./frontend + /api проксируется в backend (web.conf). Открывать http://localhost:8000
+    image: nginx:alpine
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+      - ./web.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./deploy/security-headers.conf:/etc/nginx/snippets/security-headers.conf:ro
+    ports:
+      - "8000:80"
+
+volumes:
+  db-data:

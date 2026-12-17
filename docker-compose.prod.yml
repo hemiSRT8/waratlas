@@ -1,0 +1,32 @@
+# Прод (VPS): docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+# Назовні — лише Caddy (80/443, автоматичний HTTPS від Let's Encrypt для atlaswatch.ai).
+# База, бекенд і nginx доступні тільки всередині docker-мережі.
+services:
+  db:
+    ports: !reset []
+    restart: unless-stopped
+  backend:
+    ports: !reset []
+    restart: unless-stopped
+    environment:
+      CORS_ORIGINS: https://atlaswatch.ai
+  web:
+    ports: !reset []
+    restart: unless-stopped
+  caddy:
+    image: caddy:2-alpine
+    depends_on:
+      - web
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    restart: unless-stopped
+
+volumes:
+  caddy-data:
+  caddy-config:

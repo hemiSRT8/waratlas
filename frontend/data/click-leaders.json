@@ -1,0 +1,263 @@
+[
+  {
+    "id": "POL",
+    "name": "Donald Tusk",
+    "title": "Prime Minister",
+    "capital": "Warsaw",
+    "lat": 52.23,
+    "lon": 21.01,
+    "flag": "pl",
+    "image": "assets/portraits/on-click/styled/pol.webp"
+  },
+  {
+    "id": "ESP",
+    "name": "Pedro Sánchez",
+    "title": "Prime Minister",
+    "capital": "Madrid",
+    "lat": 40.42,
+    "lon": -3.7,
+    "flag": "es",
+    "image": "assets/portraits/on-click/styled/esp.webp"
+  },
+  {
+    "id": "BEL",
+    "name": "Bart De Wever",
+    "title": "Prime Minister",
+    "capital": "Brussels",
+    "lat": 50.85,
+    "lon": 4.35,
+    "flag": "be",
+    "image": "assets/portraits/on-click/styled/bel.webp"
+  },
+  {
+    "id": "NOR",
+    "name": "Jonas Gahr Støre",
+    "title": "Prime Minister",
+    "capital": "Oslo",
+    "lat": 59.91,
+    "lon": 10.74,
+    "flag": "no",
+    "image": "assets/portraits/on-click/styled/nor.webp"
+  },
+  {
+    "id": "FIN",
+    "name": "Alexander Stubb",
+    "title": "President",
+    "capital": "Helsinki",
+    "lat": 60.17,
+    "lon": 24.94,
+    "flag": "fi",
+    "image": "assets/portraits/on-click/styled/fin.webp"
+  },
+  {
+    "id": "DNK",
+    "name": "Mette Frederiksen",
+    "title": "Prime Minister",
+    "capital": "Copenhagen",
+    "lat": 55.68,
+    "lon": 12.57,
+    "flag": "dk",
+    "image": "assets/portraits/on-click/styled/dnk.webp"
+  },
+  {
+    "id": "CZE",
+    "name": "Andrej Babiš",
+    "title": "Prime Minister",
+    "capital": "Prague",
+    "lat": 50.09,
+    "lon": 14.42,
+    "flag": "cz",
+    "image": "assets/portraits/on-click/styled/cze.webp"
+  },
+  {
+    "id": "ROU",
+    "name": "Nicușor Dan",
+    "title": "President",
+    "capital": "Bucharest",
+    "lat": 44.41,
+    "lon": 26.1,
+    "flag": "ro",
+    "image": "assets/portraits/on-click/styled/rou.webp"
+  },
+  {
+    "id": "GRC",
+    "name": "Kyriakos Mitsotakis",
+    "title": "Prime Minister",
+    "capital": "Athens",
+    "lat": 37.98,
+    "lon": 23.73,
+    "flag": "gr",
+    "image": "assets/portraits/on-click/styled/grc.webp"
+  },
+  {
+    "id": "IRL",
+    "name": "Micheál Martin",
+    "title": "Prime Minister",
+    "capital": "Dublin",
+    "lat": 53.35,
+    "lon": -6.26,
+    "flag": "ie",
+    "image": "assets/portraits/on-click/styled/irl.webp"
+  },
+  {
+    "id": "BRA",
+    "name": "Luiz Inácio Lula da Silva",
+    "title": "President",
+    "capital": "Brasília",
+    "lat": -15.79,
+    "lon": -47.88,
+    "flag": "br",
+    "image": "assets/portraits/on-click/styled/bra.webp"
+  },
+  {
+    "id": "IDN",
+    "name": "Prabowo Subianto",
+    "title": "President",
+    "capital": "Jakarta",
+    "lat": -6.18,
+    "lon": 106.83,
+    "flag": "id",
+    "image": "assets/portraits/on-click/styled/idn.webp"
+  },
+  {
+    "id": "EGY",
+    "name": "Abdel Fattah el-Sisi",
+    "title": "President",
+    "capital": "Cairo",
+    "lat": 30.04,
+    "lon": 31.24,
+    "flag": "eg",
+    "image": "assets/portraits/on-click/styled/egy.webp"
+  },
+  {
+    "id": "KAZ",
+    "name": "Kassym-Jomart Tokayev",
+    "title": "President",
+    "capital": "Astana",
+    "lat": 51.13,
+    "lon": 71.43,
+    "flag": "kz",
+    "image": "assets/portraits/on-click/styled/kaz.webp",
+    "tier": 3
+  },
+  {
+    "id": "IRQ",
+    "name": "Ali Falih Al-Zaidi",
+    "title": "Prime Minister",
+    "capital": "Baghdad",
+    "lat": 33.32,
+    "lon": 44.37,
+    "flag": "iq",
+    "image": "assets/portraits/on-click/styled/irq.webp"
+  },
+  {
+    "id": "ETH",
+    "name": "Abiy Ahmed",
+    "title": "Prime Minister",
+    "capital": "Addis Ababa",
+    "lat": 9.04,
+    "lon": 38.75,
+    "flag": "et",
+    "image": "assets/portraits/on-click/styled/eth.webp"
+  },
+  {
+    "id": "NGA",
+    "name": "Bola Tinubu",
+    "title": "President",
+    "capital": "Abuja",
+    "lat": 9.06,
+    "lon": 7.49,
+    "flag": "ng",
+    "image": "assets/portraits/on-click/styled/nga.webp"
+  },
+  {
+    "id": "THA",
+    "name": "Anutin Charnvirakul",
+    "title": "Prime Minister",
+    "capital": "Bangkok",
+    "lat": 13.75,
+    "lon": 100.52,
+    "flag": "th",
+    "image": "assets/portraits/on-click/styled/tha.webp"
+  },
+  {
+    "id": "PHL",
+    "name": "Bongbong Marcos",
+    "title": "President",
+    "capital": "Manila",
+    "lat": 14.6,
+    "lon": 120.98,
+    "flag": "ph",
+    "image": "assets/portraits/on-click/styled/phl.webp"
+  },
+  {
+    "id": "MYS",
+    "name": "Anwar Ibrahim",
+    "title": "Prime Minister",
+    "capital": "Kuala Lumpur",
+    "lat": 3.15,
+    "lon": 101.7,
+    "flag": "my",
+    "image": "assets/portraits/on-click/styled/mys.webp"
+  },
+  {
+    "id": "QAT",
+    "name": "Tamim bin Hamad Al Thani",
+    "title": "Emir",
+    "capital": "Doha",
+    "lat": 25.29,
+    "lon": 51.53,
+    "flag": "qa",
+    "image": "assets/portraits/on-click/styled/qat.webp"
+  },
+  {
+    "id": "DZA",
+    "name": "Abdelmadjid Tebboune",
+    "title": "President",
+    "capital": "Algiers",
+    "lat": 36.78,
+    "lon": 3.06,
+    "flag": "dz",
+    "image": "assets/portraits/on-click/styled/dza.webp"
+  },
+  {
+    "id": "MAR",
+    "name": "Mohammed VI of Morocco",
+    "title": "King",
+    "capital": "Rabat",
+    "lat": 34.02,
+    "lon": -6.84,
+    "flag": "ma",
+    "image": "assets/portraits/on-click/styled/mar.webp"
+  },
+  {
+    "id": "UZB",
+    "name": "Shavkat Mirziyoyev",
+    "title": "President",
+    "capital": "Tashkent",
+    "lat": 41.31,
+    "lon": 69.28,
+    "flag": "uz",
+    "image": "assets/portraits/on-click/styled/uzb.webp"
+  },
+  {
+    "id": "AZE",
+    "name": "Ilham Aliyev",
+    "title": "President",
+    "capital": "Baku",
+    "lat": 40.37,
+    "lon": 49.84,
+    "flag": "az",
+    "image": "assets/portraits/on-click/styled/aze.webp"
+  },
+  {
+    "id": "SYR",
+    "name": "Ahmed al-Sharaa",
+    "title": "President",
+    "capital": "Damascus",
+    "lat": 33.51,
+    "lon": 36.29,
+    "flag": "sy",
+    "image": "assets/portraits/on-click/styled/syr.webp"
+  }
+]

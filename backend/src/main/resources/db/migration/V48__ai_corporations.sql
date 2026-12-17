@@ -1,0 +1,216 @@
+-- AI-екосистема: лабораторії фронтирних моделей, Big Tech, чипи. Роль у ланцюгу AI (ai_role), тікер Yahoo для живої ціни акцій,
+-- країна штабу (country_id — ISO3, без FK: Тайвань, Нідерланди, Канада не є акторами).
+-- ESTIMATE: капіталізація — орієнтир 2025 (округлено, tier 2, звірити перед релізом); виручка й штат — з річних звітів;
+-- для приватних компаній (OpenAI, Anthropic, xAI…) фінансів не наводимо. Координати — орієнтовні (місто/майданчик).
+
+ALTER TABLE corporation
+    ADD COLUMN country_id    TEXT,
+    ADD COLUMN ai_role       TEXT,
+    ADD COLUMN yahoo_symbol  TEXT;
+
+UPDATE corporation c SET yahoo_symbol = v.y
+  FROM (VALUES ('blackrock', 'BLK'), ('jpmorgan', 'JPM'), ('microsoft', 'MSFT'), ('tencent', '0700.HK'), ('alibaba', 'BABA'),
+               ('aramco', '2222.SR'), ('reliance', 'RELIANCE.NS'), ('shell', 'SHEL'), ('hsbc', 'HSBC'), ('total', 'TTE'),
+               ('lvmh', 'MC.PA'), ('siemens', 'SIE.DE'), ('volkswagen', 'VOW3.DE'), ('gazprom', 'GAZP.ME'), ('rosneft', 'ROSN.ME')) AS v (id, y)
+ WHERE c.id = v.id;
+UPDATE corporation c SET ai_role = v.r
+  FROM (VALUES ('microsoft', 'Cloud & models'), ('alibaba', 'Models & cloud'), ('tencent', 'Models & cloud'), ('huawei', 'AI chips')) AS v (id, r)
+ WHERE c.id = v.id;
+
+INSERT INTO source (url, publisher, title, tier) VALUES
+    ('https://openai.com/about', 'OpenAI', 'About OpenAI', 2),
+    ('https://www.anthropic.com/company', 'Anthropic', 'Anthropic — Company', 2),
+    ('https://x.ai/company', 'xAI', 'xAI — Company', 2),
+    ('https://mistral.ai/about', 'Mistral AI', 'Mistral AI — About', 2),
+    ('https://cohere.com/about', 'Cohere', 'Cohere — About', 2),
+    ('https://www.deepseek.com', 'DeepSeek', 'DeepSeek', 2),
+    ('https://www.moonshot.cn', 'Moonshot AI', 'Moonshot AI', 2),
+    ('https://www.zhipuai.cn', 'Zhipu AI', 'Zhipu AI', 2),
+    ('https://www.bytedance.com/en/', 'ByteDance', 'ByteDance — About', 2),
+    ('https://ir.baidu.com', 'Baidu', 'Baidu Investor Relations', 2),
+    ('https://investor.nvidia.com', 'NVIDIA', 'NVIDIA Investor Relations', 2),
+    ('https://abc.xyz/investor/', 'Alphabet', 'Alphabet Investor Relations', 2),
+    ('https://investor.atmeta.com', 'Meta', 'Meta Investor Relations', 2),
+    ('https://ir.aboutamazon.com', 'Amazon', 'Amazon Investor Relations', 2),
+    ('https://investor.tsmc.com', 'TSMC', 'TSMC Investor Relations', 2),
+    ('https://www.asml.com/en/investors', 'ASML', 'ASML Investors', 2),
+    ('https://www.skhynix.com/ir/', 'SK hynix', 'SK hynix IR', 2),
+    ('https://www.samsung.com/global/ir/', 'Samsung Electronics', 'Samsung Electronics IR', 2)
+ON CONFLICT (url) DO NOTHING;
+
+INSERT INTO corporation (id, name, country_uk, house, ticker, domain, sort_order, industry, sector_en, country_en, country_id, lord, hq_city, lat, lon,
+                         founded, employees, ceo, ceo_title, ceo_since, ownership_en, market_cap_bn, revenue_bn, fiscal_year, fact_uk, fact_en, ai_role, yahoo_symbol, source_id)
+SELECT v.id, v.name, v.country, v.house, v.ticker, v.domain, v.ord, v.ind, v.sector, v.country, v.cid, v.lord, v.city, v.lat, v.lon,
+       v.founded, v.emp, v.ceo, v.title, v.since, v.own, v.cap, v.rev, v.fy, v.fact, v.fact, v.ai, v.yahoo, s.id
+  FROM (VALUES
+    ('openai', 'OpenAI', 'United States', 'west', NULL, 'openai.com', 20, 'ai', 'Frontier AI lab', 'USA', 'USA', 'San Francisco', 37.763, -122.414, 2015, NULL, 'Sam Altman', 'CEO', 2019, 'Private (public benefit corp., nonprofit-controlled)', NULL::numeric, NULL::numeric, NULL, 'Maker of ChatGPT and the GPT model family', 'Frontier lab', NULL, 'https://openai.com/about'),
+    ('anthropic', 'Anthropic', 'United States', 'west', NULL, 'anthropic.com', 21, 'ai', 'Frontier AI lab', 'USA', 'USA', 'San Francisco', 37.789, -122.396, 2021, NULL, 'Dario Amodei', 'CEO', 2021, 'Private (public benefit corp.)', NULL, NULL, NULL, 'Maker of the Claude model family; backed by Amazon and Google', 'Frontier lab', NULL, 'https://www.anthropic.com/company'),
+    ('xai', 'xAI', 'United States', 'west', NULL, 'x.ai', 22, 'ai', 'Frontier AI lab', 'USA', 'USA', 'Palo Alto', 37.44, -122.14, 2023, NULL, 'Elon Musk', 'Founder', 2023, 'Private', NULL, NULL, NULL, 'Maker of Grok; Colossus supercomputer in Memphis', 'Frontier lab', NULL, 'https://x.ai/company'),
+    ('mistral', 'Mistral AI', 'France', 'west', NULL, 'mistral.ai', 23, 'ai', 'Frontier AI lab', 'FRA', 'FRA', 'Paris', 48.87, 2.35, 2023, NULL, 'Arthur Mensch', 'CEO', 2023, 'Private', NULL, NULL, NULL, 'Europe''s leading frontier model developer (Le Chat)', 'Frontier lab', NULL, 'https://mistral.ai/about'),
+    ('cohere', 'Cohere', 'Canada', 'west', NULL, 'cohere.com', 24, 'ai', 'Enterprise AI models', 'CAN', NULL, 'Toronto', 43.65, -79.38, 2019, NULL, 'Aidan Gomez', 'CEO', 2019, 'Private', NULL, NULL, NULL, 'Enterprise language models (Command)', 'Frontier lab', NULL, 'https://cohere.com/about'),
+    ('deepseek', 'DeepSeek', 'China', 'china', NULL, 'deepseek.com', 25, 'ai', 'Frontier AI lab', 'CHN', 'CHN', 'Hangzhou', 30.27, 120.15, 2023, NULL, 'Liang Wenfeng', 'Founder & CEO', 2023, 'Private (backed by High-Flyer)', NULL, NULL, NULL, 'Open-weight models DeepSeek-V3 and R1', 'Frontier lab', NULL, 'https://www.deepseek.com'),
+    ('moonshot', 'Moonshot AI', 'China', 'china', NULL, 'moonshot.cn', 26, 'ai', 'Frontier AI lab', 'CHN', 'CHN', 'Beijing', 39.98, 116.31, 2023, NULL, 'Yang Zhilin', 'Founder & CEO', 2023, 'Private', NULL, NULL, NULL, 'Kimi assistant and models', 'Frontier lab', NULL, 'https://www.moonshot.cn'),
+    ('zhipu', 'Zhipu AI', 'China', 'china', NULL, 'zhipuai.cn', 27, 'ai', 'Frontier AI lab', 'CHN', 'CHN', 'Beijing', 40.0, 116.33, 2019, NULL, 'Zhang Peng', 'CEO', 2019, 'Private', NULL, NULL, NULL, 'GLM model family; spun out of Tsinghua University', 'Frontier lab', NULL, 'https://www.zhipuai.cn'),
+    ('bytedance', 'ByteDance', 'China', 'china', NULL, 'bytedance.com', 28, 'technology', 'Internet & AI', 'CHN', 'CHN', 'Beijing', 39.98, 116.30, 2012, NULL, 'Liang Rubo', 'CEO', 2021, 'Private', NULL, NULL, NULL, 'TikTok, Douyin and the Doubao AI assistant', 'Consumer AI', NULL, 'https://www.bytedance.com/en/'),
+    ('baidu', 'Baidu', 'China', 'china', 'BIDU', 'baidu.com', 29, 'technology', 'Search & AI', 'CHN', 'CHN', 'Beijing', 40.05, 116.30, 2000, NULL, 'Robin Li', 'Co-founder & CEO', 2000, 'Public (Nasdaq, HKEX)', NULL, NULL, NULL, 'Ernie models and Apollo autonomous driving', 'Models & cloud', 'BIDU', 'https://ir.baidu.com'),
+    ('nvidia', 'NVIDIA', 'United States', 'west', 'NVDA', 'nvidia.com', 30, 'semiconductors', 'AI accelerators', 'USA', 'USA', 'Santa Clara', 37.37, -121.96, 1993, 36000, 'Jensen Huang', 'Founder & CEO', 1993, 'Public (Nasdaq)', 4000, 130.5, 'FY2025', 'Dominant supplier of AI accelerators (GPUs, CUDA)', 'Compute', 'NVDA', 'https://investor.nvidia.com'),
+    ('alphabet', 'Alphabet (Google)', 'United States', 'west', 'GOOGL', 'google.com', 31, 'technology', 'Search, cloud & AI', 'USA', 'USA', 'Mountain View', 37.42, -122.08, 1998, 183000, 'Sundar Pichai', 'CEO', 2019, 'Public (Nasdaq)', 2500, 350.0, '2024', 'Search, YouTube, Google Cloud; Google DeepMind and Gemini models', 'Frontier lab', 'GOOGL', 'https://abc.xyz/investor/'),
+    ('meta', 'Meta', 'United States', 'west', 'META', 'meta.com', 32, 'technology', 'Social & AI', 'USA', 'USA', 'Menlo Park', 37.48, -122.15, 2004, 74000, 'Mark Zuckerberg', 'Founder & CEO', 2004, 'Public (Nasdaq)', 1600, 164.5, '2024', 'Facebook, Instagram, WhatsApp; open-weight Llama models', 'Frontier lab', 'META', 'https://investor.atmeta.com'),
+    ('amazon', 'Amazon', 'United States', 'west', 'AMZN', 'amazon.com', 33, 'technology', 'E-commerce & cloud', 'USA', 'USA', 'Seattle', 47.62, -122.34, 1994, 1556000, 'Andy Jassy', 'CEO', 2021, 'Public (Nasdaq)', 2200, 638.0, '2024', 'AWS cloud and Trainium chips; largest investor in Anthropic', 'Cloud & compute', 'AMZN', 'https://ir.aboutamazon.com'),
+    ('tsmc', 'TSMC', 'Taiwan', 'west', 'TSM', 'tsmc.com', 34, 'semiconductors', 'Chip foundry', 'TWN', NULL, 'Hsinchu', 24.77, 121.01, 1987, 84000, 'C. C. Wei', 'Chairman & CEO', 2024, 'Public (TWSE, NYSE)', 1000, 90.0, '2024', 'Manufactures almost all leading-edge AI chips', 'Chips', '2330.TW', 'https://investor.tsmc.com'),
+    ('asml', 'ASML', 'Netherlands', 'west', 'ASML', 'asml.com', 35, 'semiconductors', 'Lithography', 'NLD', NULL, 'Veldhoven', 51.41, 5.41, 1984, 44000, 'Christophe Fouquet', 'CEO', 2024, 'Public (Euronext, Nasdaq)', 300, 30.6, '2024', 'Sole supplier of EUV lithography machines', 'Lithography', 'ASML', 'https://www.asml.com/en/investors'),
+    ('skhynix', 'SK hynix', 'South Korea', 'west', '000660', 'skhynix.com', 36, 'semiconductors', 'Memory (HBM)', 'KOR', 'KOR', 'Icheon', 37.27, 127.48, 1983, NULL, 'Kwak Noh-jung', 'CEO', 2022, 'Public (KRX)', NULL, NULL, NULL, 'Leading supplier of HBM memory for AI accelerators', 'Memory', '000660.KS', 'https://www.skhynix.com/ir/'),
+    ('samsung', 'Samsung Electronics', 'South Korea', 'west', '005930', 'samsung.com', 37, 'semiconductors', 'Electronics & memory', 'KOR', 'KOR', 'Suwon', 37.26, 127.03, 1969, NULL, 'Jun Young-hyun', 'Vice Chairman & co-CEO', 2025, 'Public (KRX)', NULL, NULL, NULL, 'Memory chips, foundry and devices', 'Memory', '005930.KS', 'https://www.samsung.com/global/ir/')
+  ) AS v (id, name, country, house, ticker, domain, ord, ind, sector, cid, lord, city, lat, lon, founded, emp, ceo, title, since, own, cap, rev, fy, fact, ai, yahoo, url)
+  JOIN source s ON s.url = v.url;
+
+UPDATE corporation SET country_id = lord WHERE country_id IS NULL;
+
+INSERT INTO corp_site (corp_id, kind, name_en, country_id, region, lat, lon, note_en) VALUES
+    ('openai', 'hq', 'OpenAI headquarters', 'USA', 'North America', 37.763, -122.414, 'San Francisco'),
+    ('openai', 'office', 'London', 'GBR', 'Europe', 51.53, -0.12, NULL),
+    ('openai', 'office', 'Dublin', 'IRL', 'Europe', 53.34, -6.25, NULL),
+    ('openai', 'office', 'Tokyo', 'JPN', 'Asia-Pacific', 35.67, 139.75, NULL),
+    ('openai', 'datacenter', 'Stargate, Abilene', 'USA', 'North America', 32.45, -99.73, 'With Oracle'),
+    ('anthropic', 'hq', 'Anthropic headquarters', 'USA', 'North America', 37.789, -122.396, 'San Francisco'),
+    ('anthropic', 'office', 'London', 'GBR', 'Europe', 51.52, -0.1, NULL),
+    ('anthropic', 'office', 'Dublin', 'IRL', 'Europe', 53.34, -6.24, NULL),
+    ('xai', 'hq', 'xAI headquarters', 'USA', 'North America', 37.44, -122.14, 'Palo Alto'),
+    ('xai', 'datacenter', 'Colossus', 'USA', 'North America', 35.06, -90.03, 'Memphis'),
+    ('mistral', 'hq', 'Mistral AI headquarters', 'FRA', 'Europe', 48.87, 2.35, 'Paris'),
+    ('cohere', 'hq', 'Cohere headquarters', 'CAN', 'North America', 43.65, -79.38, 'Toronto'),
+    ('cohere', 'office', 'San Francisco', 'USA', 'North America', 37.78, -122.4, NULL),
+    ('cohere', 'office', 'London', 'GBR', 'Europe', 51.51, -0.13, NULL),
+    ('deepseek', 'hq', 'DeepSeek headquarters', 'CHN', 'Asia-Pacific', 30.27, 120.15, 'Hangzhou'),
+    ('moonshot', 'hq', 'Moonshot AI headquarters', 'CHN', 'Asia-Pacific', 39.98, 116.31, 'Beijing'),
+    ('zhipu', 'hq', 'Zhipu AI headquarters', 'CHN', 'Asia-Pacific', 40.0, 116.33, 'Beijing'),
+    ('bytedance', 'hq', 'ByteDance headquarters', 'CHN', 'Asia-Pacific', 39.98, 116.30, 'Beijing'),
+    ('bytedance', 'office', 'TikTok, Singapore', 'SGP', 'Asia-Pacific', 1.28, 103.85, NULL),
+    ('bytedance', 'office', 'TikTok, Los Angeles', 'USA', 'North America', 34.05, -118.24, NULL),
+    ('bytedance', 'office', 'TikTok, Dublin', 'IRL', 'Europe', 53.35, -6.24, NULL),
+    ('baidu', 'hq', 'Baidu Campus', 'CHN', 'Asia-Pacific', 40.05, 116.30, 'Beijing'),
+    ('nvidia', 'hq', 'NVIDIA headquarters', 'USA', 'North America', 37.37, -121.96, 'Santa Clara'),
+    ('nvidia', 'rnd', 'Yokneam R&D', 'ISR', 'Middle East', 32.66, 35.11, 'Networking'),
+    ('nvidia', 'office', 'Taipei', 'TWN', 'Asia-Pacific', 25.08, 121.56, NULL),
+    ('nvidia', 'rnd', 'Bengaluru R&D', 'IND', 'South Asia', 12.97, 77.6, NULL),
+    ('alphabet', 'hq', 'Googleplex', 'USA', 'North America', 37.42, -122.08, 'Mountain View'),
+    ('alphabet', 'rnd', 'Google DeepMind', 'GBR', 'Europe', 51.53, -0.13, 'London'),
+    ('alphabet', 'rnd', 'Zurich engineering', 'CHE', 'Europe', 47.37, 8.54, NULL),
+    ('alphabet', 'datacenter', 'The Dalles data centre', 'USA', 'North America', 45.6, -121.18, NULL),
+    ('meta', 'hq', 'Menlo Park campus', 'USA', 'North America', 37.48, -122.15, NULL),
+    ('meta', 'datacenter', 'Prineville data centre', 'USA', 'North America', 44.3, -120.83, NULL),
+    ('meta', 'datacenter', 'Luleå data centre', 'SWE', 'Europe', 65.58, 22.15, NULL),
+    ('meta', 'office', 'Dublin', 'IRL', 'Europe', 53.34, -6.23, 'International headquarters'),
+    ('amazon', 'hq', 'Seattle headquarters', 'USA', 'North America', 47.62, -122.34, NULL),
+    ('amazon', 'office', 'HQ2, Arlington', 'USA', 'North America', 38.86, -77.05, NULL),
+    ('amazon', 'datacenter', 'AWS us-east-1, Ashburn', 'USA', 'North America', 39.04, -77.49, NULL),
+    ('amazon', 'datacenter', 'Project Rainier, Indiana', 'USA', 'North America', 41.7, -86.5, 'Trainium cluster for Anthropic'),
+    ('amazon', 'datacenter', 'AWS Dublin', 'IRL', 'Europe', 53.35, -6.3, NULL),
+    ('tsmc', 'hq', 'Hsinchu headquarters', 'TWN', 'Asia-Pacific', 24.77, 121.01, NULL),
+    ('tsmc', 'production', 'Fab 18, Tainan', 'TWN', 'Asia-Pacific', 23.11, 120.27, 'Leading-edge nodes'),
+    ('tsmc', 'production', 'TSMC Arizona', 'USA', 'North America', 33.75, -112.13, 'Phoenix'),
+    ('tsmc', 'production', 'JASM, Kumamoto', 'JPN', 'Asia-Pacific', 32.88, 130.83, NULL),
+    ('tsmc', 'production', 'ESMC, Dresden', 'DEU', 'Europe', 51.13, 13.73, 'Under construction'),
+    ('asml', 'hq', 'Veldhoven campus', 'NLD', 'Europe', 51.41, 5.41, NULL),
+    ('asml', 'rnd', 'Cymer, San Diego', 'USA', 'North America', 32.9, -117.2, 'EUV light sources'),
+    ('asml', 'production', 'Wilton', 'USA', 'North America', 41.2, -73.44, NULL),
+    ('skhynix', 'hq', 'Icheon campus', 'KOR', 'Asia-Pacific', 37.27, 127.48, NULL),
+    ('skhynix', 'production', 'Cheongju fab', 'KOR', 'Asia-Pacific', 36.63, 127.47, NULL),
+    ('skhynix', 'production', 'Wuxi fab', 'CHN', 'Asia-Pacific', 31.49, 120.31, NULL),
+    ('samsung', 'hq', 'Samsung Digital City', 'KOR', 'Asia-Pacific', 37.26, 127.03, 'Suwon'),
+    ('samsung', 'production', 'Pyeongtaek fab', 'KOR', 'Asia-Pacific', 37.02, 127.04, NULL),
+    ('samsung', 'production', 'Taylor fab', 'USA', 'North America', 30.57, -97.41, 'Texas'),
+    ('samsung', 'production', 'Xi''an NAND fab', 'CHN', 'Asia-Pacific', 34.2, 108.9, NULL);
+
+-- зв'язки на нові корпорації: старі рядки з назвою отримують target_id
+UPDATE corp_link SET target_id = 'openai' WHERE target_name = 'OpenAI';
+UPDATE corp_link SET target_id = 'nvidia' WHERE target_name = 'NVIDIA';
+UPDATE corp_link SET target_id = 'amazon' WHERE target_name IN ('Amazon', 'Amazon Web Services');
+UPDATE corp_link SET target_id = 'alphabet' WHERE target_name IN ('Alphabet (Google)', 'Google');
+UPDATE corp_link SET target_id = 'meta' WHERE target_name = 'Meta';
+
+INSERT INTO corp_link (corp_id, target_id, target_name, target_country, relation, strength, note_en) VALUES
+    ('openai', 'microsoft', 'Microsoft', 'USA', 'partner', 3, 'Largest investor and cloud partner'),
+    ('openai', 'nvidia', 'NVIDIA', 'USA', 'supplier', 2, 'GPUs'),
+    ('openai', NULL, 'Oracle', 'USA', 'partner', 2, 'Stargate data centres'),
+    ('openai', 'anthropic', 'Anthropic', 'USA', 'competitor', -2, 'Frontier models'),
+    ('openai', 'alphabet', 'Alphabet (Google)', 'USA', 'competitor', -2, 'Frontier models'),
+    ('openai', 'deepseek', 'DeepSeek', 'CHN', 'competitor', -2, 'Frontier models'),
+    ('openai', 'xai', 'xAI', 'USA', 'competitor', -1, 'Frontier models'),
+    ('anthropic', 'amazon', 'Amazon', 'USA', 'partner', 3, 'Largest investor; AWS primary cloud'),
+    ('anthropic', 'alphabet', 'Alphabet (Google)', 'USA', 'partner', 2, 'Investor; TPU capacity'),
+    ('anthropic', 'openai', 'OpenAI', 'USA', 'competitor', -2, 'Frontier models'),
+    ('anthropic', 'deepseek', 'DeepSeek', 'CHN', 'competitor', -1, 'Frontier models'),
+    ('xai', 'nvidia', 'NVIDIA', 'USA', 'supplier', 2, 'GPUs for Colossus'),
+    ('xai', 'openai', 'OpenAI', 'USA', 'competitor', -2, 'Frontier models'),
+    ('mistral', 'asml', 'ASML', 'NLD', 'partner', 2, 'Lead investor (2025)'),
+    ('mistral', 'microsoft', 'Microsoft', 'USA', 'partner', 1, 'Investment and Azure distribution (2024)'),
+    ('mistral', 'openai', 'OpenAI', 'USA', 'competitor', -1, 'Frontier models'),
+    ('cohere', 'openai', 'OpenAI', 'USA', 'competitor', -1, 'Enterprise models'),
+    ('deepseek', 'openai', 'OpenAI', 'USA', 'competitor', -2, 'Frontier models'),
+    ('deepseek', 'alibaba', 'Alibaba', 'CHN', 'competitor', -1, 'Qwen models'),
+    ('deepseek', 'moonshot', 'Moonshot AI', 'CHN', 'competitor', -1, 'Open models'),
+    ('deepseek', 'nvidia', 'NVIDIA', 'USA', 'supplier', 1, 'Export-restricted GPUs'),
+    ('moonshot', 'alibaba', 'Alibaba', 'CHN', 'partner', 2, 'Investor'),
+    ('moonshot', 'deepseek', 'DeepSeek', 'CHN', 'competitor', -1, 'Open models'),
+    ('zhipu', 'deepseek', 'DeepSeek', 'CHN', 'competitor', -1, 'Open models'),
+    ('bytedance', 'meta', 'Meta', 'USA', 'competitor', -2, 'Social video'),
+    ('bytedance', 'tencent', 'Tencent', 'CHN', 'competitor', -2, 'Social & AI assistants'),
+    ('bytedance', 'nvidia', 'NVIDIA', 'USA', 'supplier', 1, 'GPUs'),
+    ('baidu', 'alibaba', 'Alibaba', 'CHN', 'competitor', -1, 'Cloud & models'),
+    ('baidu', 'deepseek', 'DeepSeek', 'CHN', 'competitor', -1, 'Models'),
+    ('nvidia', 'tsmc', 'TSMC', 'TWN', 'supplier', 3, 'Manufactures its GPUs'),
+    ('nvidia', 'skhynix', 'SK hynix', 'KOR', 'supplier', 2, 'HBM memory'),
+    ('nvidia', 'microsoft', 'Microsoft', 'USA', 'customer', 2, 'Azure AI'),
+    ('nvidia', 'meta', 'Meta', 'USA', 'customer', 2, 'AI clusters'),
+    ('nvidia', 'amazon', 'Amazon', 'USA', 'customer', 2, 'AWS'),
+    ('nvidia', 'openai', 'OpenAI', 'USA', 'customer', 2, 'Training compute'),
+    ('nvidia', 'huawei', 'Huawei', 'CHN', 'competitor', -2, 'Ascend AI chips'),
+    ('nvidia', NULL, 'AMD', 'USA', 'competitor', -2, 'GPUs'),
+    ('nvidia', NULL, 'US Department of Commerce', 'USA', 'government', -1, 'Export controls on China'),
+    ('alphabet', 'openai', 'OpenAI', 'USA', 'competitor', -2, 'Frontier models'),
+    ('alphabet', 'microsoft', 'Microsoft', 'USA', 'competitor', -2, 'Cloud & AI'),
+    ('alphabet', 'anthropic', 'Anthropic', 'USA', 'investee', 2, 'Minority stake; TPU partner'),
+    ('alphabet', 'meta', 'Meta', 'USA', 'competitor', -1, 'Advertising'),
+    ('meta', 'bytedance', 'ByteDance', 'CHN', 'competitor', -2, 'Social video'),
+    ('meta', 'alphabet', 'Alphabet (Google)', 'USA', 'competitor', -1, 'Advertising'),
+    ('meta', 'nvidia', 'NVIDIA', 'USA', 'supplier', 2, 'GPUs'),
+    ('amazon', 'anthropic', 'Anthropic', 'USA', 'investee', 3, 'Largest investor'),
+    ('amazon', 'microsoft', 'Microsoft', 'USA', 'competitor', -2, 'Cloud'),
+    ('amazon', 'alibaba', 'Alibaba', 'CHN', 'competitor', -2, 'E-commerce & cloud'),
+    ('amazon', 'nvidia', 'NVIDIA', 'USA', 'supplier', 2, 'GPUs'),
+    ('tsmc', 'asml', 'ASML', 'NLD', 'supplier', 3, 'EUV lithography'),
+    ('tsmc', 'nvidia', 'NVIDIA', 'USA', 'customer', 3, 'AI accelerators'),
+    ('tsmc', NULL, 'Apple', 'USA', 'customer', 3, 'Largest customer'),
+    ('tsmc', 'samsung', 'Samsung Electronics', 'KOR', 'competitor', -2, 'Foundry'),
+    ('tsmc', NULL, 'SMIC', 'CHN', 'competitor', -1, 'Foundry'),
+    ('asml', 'tsmc', 'TSMC', 'TWN', 'customer', 3, 'EUV systems'),
+    ('asml', 'samsung', 'Samsung Electronics', 'KOR', 'customer', 2, 'EUV systems'),
+    ('asml', 'skhynix', 'SK hynix', 'KOR', 'customer', 2, 'EUV systems'),
+    ('asml', 'mistral', 'Mistral AI', 'FRA', 'investee', 2, 'Lead investor (2025)'),
+    ('skhynix', 'nvidia', 'NVIDIA', 'USA', 'customer', 3, 'HBM memory'),
+    ('skhynix', 'samsung', 'Samsung Electronics', 'KOR', 'competitor', -2, 'Memory'),
+    ('skhynix', NULL, 'Micron', 'USA', 'competitor', -1, 'Memory'),
+    ('samsung', 'tsmc', 'TSMC', 'TWN', 'competitor', -2, 'Foundry'),
+    ('samsung', 'skhynix', 'SK hynix', 'KOR', 'competitor', -2, 'Memory'),
+    ('samsung', 'asml', 'ASML', 'NLD', 'supplier', 2, 'EUV lithography');
+
+INSERT INTO corp_product (corp_id, name_en, category_en, sort_order) VALUES
+    ('openai', 'ChatGPT', 'Assistant', 1), ('openai', 'GPT models', 'Frontier models', 2), ('openai', 'OpenAI API', 'Developer platform', 3),
+    ('anthropic', 'Claude', 'Assistant', 1), ('anthropic', 'Claude models', 'Frontier models', 2), ('anthropic', 'Claude Code', 'Coding agent', 3),
+    ('xai', 'Grok', 'Assistant', 1), ('xai', 'Colossus', 'Supercomputer', 2),
+    ('mistral', 'Le Chat', 'Assistant', 1), ('mistral', 'Mistral models', 'Open & commercial models', 2),
+    ('cohere', 'Command', 'Enterprise models', 1), ('cohere', 'Embed & Rerank', 'Retrieval', 2),
+    ('deepseek', 'DeepSeek-V3', 'Open-weight model', 1), ('deepseek', 'DeepSeek-R1', 'Reasoning model', 2),
+    ('moonshot', 'Kimi', 'Assistant', 1), ('moonshot', 'Kimi models', 'Open models', 2),
+    ('zhipu', 'GLM models', 'Open models', 1), ('zhipu', 'ChatGLM', 'Assistant', 2),
+    ('bytedance', 'TikTok / Douyin', 'Social video', 1), ('bytedance', 'Doubao', 'AI assistant', 2), ('bytedance', 'Volcano Engine', 'Cloud', 3),
+    ('baidu', 'Baidu Search', 'Search', 1), ('baidu', 'Ernie', 'Models', 2), ('baidu', 'Apollo Go', 'Robotaxi', 3),
+    ('nvidia', 'Data-centre GPUs', 'AI accelerators', 1), ('nvidia', 'CUDA', 'Software platform', 2), ('nvidia', 'NVLink & networking', 'Interconnect', 3),
+    ('alphabet', 'Google Search', 'Search', 1), ('alphabet', 'Gemini', 'Frontier models', 2), ('alphabet', 'Google Cloud & TPU', 'Cloud & chips', 3), ('alphabet', 'YouTube', 'Video', 4),
+    ('meta', 'Facebook & Instagram', 'Social', 1), ('meta', 'WhatsApp', 'Messaging', 2), ('meta', 'Llama', 'Open-weight models', 3),
+    ('amazon', 'AWS', 'Cloud', 1), ('amazon', 'Amazon marketplace', 'E-commerce', 2), ('amazon', 'Trainium', 'AI chips', 3),
+    ('tsmc', 'Leading-edge foundry', 'Chip manufacturing', 1), ('tsmc', 'CoWoS packaging', 'Advanced packaging', 2),
+    ('asml', 'EUV lithography', 'Chipmaking tools', 1), ('asml', 'DUV lithography', 'Chipmaking tools', 2),
+    ('skhynix', 'HBM', 'AI memory', 1), ('skhynix', 'DRAM & NAND', 'Memory', 2),
+    ('samsung', 'Memory (DRAM, HBM, NAND)', 'Memory', 1), ('samsung', 'Samsung Foundry', 'Chip manufacturing', 2), ('samsung', 'Galaxy devices', 'Devices', 3);

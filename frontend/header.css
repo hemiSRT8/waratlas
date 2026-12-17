@@ -1,0 +1,27 @@
+/* Шапка ATLAS: ринок (стрічка) · лого · годинники Домів. Перенесено зі style.css для нової мапи. */
+:root{--line:#1a2740;--ink2:#9fb4c8;--mono:"IBM Plex Mono",ui-monospace,monospace;--sans:"IBM Plex Sans",system-ui,sans-serif}
+.hdr{position:relative;z-index:5;height:86px;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(44px,6vw,110px);padding:0 16px;border-bottom:1px solid var(--line);background:linear-gradient(#0b1220,#080d18)}
+.hdr::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(63,201,255,.55) 20%,rgba(63,201,255,.55) 80%,transparent)}
+.logo{margin:0;font:inherit;grid-column:2;justify-self:center;display:flex;align-items:center;gap:12px;white-space:nowrap}
+.logo-home{display:block;line-height:0}
+.logo-wordmark{display:block;height:76px;width:auto;filter:drop-shadow(0 0 10px rgba(63,201,255,.35))}
+.hr{grid-column:3;justify-self:stretch;display:flex;align-items:center;gap:6px;font:13px var(--mono);color:#c9cfda}
+.fxticker{grid-column:1;justify-self:stretch;display:flex;align-items:center;gap:6px}
+/* «Ticker Tape» — ринок і годинники: суцільна капсула, рамка «Aurora Edge» ціан → золото → червоний */
+.tape{flex:1;display:flex;align-items:center;height:44px;padding:0 4px;border-radius:22px;border:1px solid transparent;
+  background:linear-gradient(rgba(4,8,15,.9),rgba(4,8,15,.9)) padding-box,linear-gradient(90deg,#35c4ff,#e8c979 55%,#ff4a5c) border-box;
+  box-shadow:0 8px 24px -12px rgba(0,0,0,.8)}
+.tseg{position:relative;flex:1;justify-content:center;display:flex;align-items:baseline;gap:6px;padding:0 7px;text-decoration:none;color:inherit;white-space:nowrap}
+.tseg+.tseg::before{content:"";position:absolute;left:0;top:50%;height:18px;width:1px;transform:translateY(-50%);background:linear-gradient(transparent,rgba(255,255,255,.22),transparent)}
+.tseg .tt{font:500 8.5px var(--mono);letter-spacing:.16em;color:var(--ink2);text-transform:uppercase}
+.tseg .tv{font:15px "Electrolize",var(--mono);color:#fff;font-variant-numeric:tabular-nums}
+.tseg .tc{font:500 9px var(--mono)}
+a.tseg:hover .tv{color:#bfeaff}
+#clocks .tseg{align-items:center}
+#clocks .tseg img{width:14px;height:14px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px #05080f,0 0 0 1.8px rgba(255,255,255,.6)}
+#clocks .tseg.night .tv{color:#b8c6da}
+#clocks .tseg.night img{filter:saturate(.6) brightness(.8)}
+.fxchip{cursor:pointer}
+.fx-chg{letter-spacing:.06em}
+.fx-chg.up{color:#4be08a;text-shadow:0 0 6px rgba(63,224,122,.45)}
+.fx-chg.down{color:#ff6a52;text-shadow:0 0 6px rgba(255,90,60,.45)}

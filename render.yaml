@@ -1,0 +1,20 @@
+# Демо-деплой бекенду на Render (free). База — Supabase, фронт — Vercel (frontend/vercel.json).
+services:
+  - type: web
+    name: war-atlas-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: DB_URL        # jdbc:postgresql://<pooler-host>:5432/postgres?sslmode=require
+        sync: false
+      - key: DB_USER       # postgres.<project-ref>
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: PORT
+        value: "8080"
+      - key: JAVA_TOOL_OPTIONS   # free-план має 512 МБ RAM
+        value: "-Xmx300m -Xss512k -XX:MaxMetaspaceSize=128m -XX:+UseSerialGC"

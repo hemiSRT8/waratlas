@@ -1,0 +1,20 @@
+-- Портреты лордов: файлы в frontend/assets/portraits/styled/, оригиналы с Wikimedia Commons.
+-- Лицензия и автор обязательно показываются на сайте. Обрезка и цветокоррекция = изменено, это указываем.
+-- Рамка цвета дома рисуется на фронте (actor.color), в файле только квадратный портрет.
+ALTER TABLE actor
+    ADD COLUMN portrait_path        TEXT,
+    ADD COLUMN portrait_source_url  TEXT,
+    ADD COLUMN portrait_author      TEXT,
+    ADD COLUMN portrait_license     TEXT,
+    ADD COLUMN portrait_license_url TEXT,
+    ADD COLUMN portrait_modified    BOOLEAN NOT NULL DEFAULT FALSE;
+
+UPDATE actor SET portrait_path = 'assets/portraits/styled/zelensky.webp', portrait_source_url = 'https://commons.wikimedia.org/wiki/File:New_Year%27s_Eve_from_President_of_Ukraine_Volodymyr_Zelensky_(31-12-2025)_(cropped).jpg', portrait_author = 'Press Service of the President of Ukraine', portrait_license = 'CC BY 4.0', portrait_license_url = 'https://creativecommons.org/licenses/by/4.0', portrait_modified = TRUE WHERE id = 'zelensky';
+UPDATE actor SET portrait_path = 'assets/portraits/styled/putin.webp', portrait_source_url = 'https://commons.wikimedia.org/wiki/File:Vladimir_Putin_official_photo_08.jpg', portrait_author = 'Пресс-служба Президента России', portrait_license = 'CC BY 4.0', portrait_license_url = 'https://creativecommons.org/licenses/by/4.0', portrait_modified = TRUE WHERE id = 'putin';
+UPDATE actor SET portrait_path = 'assets/portraits/styled/lukashenko.webp', portrait_source_url = 'https://commons.wikimedia.org/wiki/File:%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80_%D0%9B%D1%83%D0%BA%D0%B0%D1%88%D0%B5%D0%BD%D0%BA%D0%BE_(13-04-2023)_(cropped).jpg', portrait_author = 'Пресс-служба Раиса Республики Татарстан', portrait_license = 'CC BY 4.0', portrait_license_url = 'https://creativecommons.org/licenses/by/4.0', portrait_modified = TRUE WHERE id = 'lukashenko';
+UPDATE actor SET portrait_path = 'assets/portraits/styled/xi.webp', portrait_source_url = 'https://commons.wikimedia.org/wiki/File:Xi_Jinping_on_August_18,_2026_(cropped).jpg', portrait_author = 'Presidencia de la República del Ecuador', portrait_license = 'Public domain', portrait_license_url = NULL, portrait_modified = TRUE WHERE id = 'xi';
+UPDATE actor SET portrait_path = 'assets/portraits/styled/kim.webp', portrait_source_url = 'https://commons.wikimedia.org/wiki/File:Kim_Jong-un_and_Vladimir_Putin_(2023-09-13)_12_(cropped).jpg', portrait_author = 'Владимир Смирнов / ТАСС', portrait_license = 'CC BY 4.0', portrait_license_url = 'https://creativecommons.org/licenses/by/4.0', portrait_modified = TRUE WHERE id = 'kim';
+UPDATE actor SET portrait_path = 'assets/portraits/styled/khamenei.webp', portrait_source_url = 'https://commons.wikimedia.org/wiki/File:Ali_Khamenei_Nowruz_message_official_portrait_1397_02.jpg', portrait_author = 'khamenei.ir', portrait_license = 'CC BY 4.0', portrait_license_url = 'https://creativecommons.org/licenses/by/4.0', portrait_modified = TRUE WHERE id = 'khamenei';
+UPDATE actor SET portrait_path = 'assets/portraits/styled/trump.webp', portrait_source_url = 'https://commons.wikimedia.org/wiki/File:Official_Presidential_Portrait_of_President_Donald_J._Trump_(2025).jpg', portrait_author = 'Daniel Torok', portrait_license = 'Public domain', portrait_license_url = NULL, portrait_modified = TRUE WHERE id = 'trump';
+UPDATE actor SET portrait_path = 'assets/portraits/styled/erdogan.webp', portrait_source_url = 'https://commons.wikimedia.org/wiki/File:Recep_Tayyip_Erdogan_in_Ukraine.jpg', portrait_author = 'PRESIDENT OF UKRAINE  VOLODYMYR ZELENSKYY Official website', portrait_license = 'CC BY 4.0', portrait_license_url = 'https://creativecommons.org/licenses/by/4.0', portrait_modified = TRUE WHERE id = 'erdogan';
+UPDATE actor SET portrait_path = 'assets/portraits/styled/vonderleyen.webp', portrait_source_url = 'https://commons.wikimedia.org/wiki/File:Ursula_von_der_Leyen_2024.jpg', portrait_author = 'European People''s Party', portrait_license = 'CC BY 2.0', portrait_license_url = 'https://creativecommons.org/licenses/by/2.0', portrait_modified = TRUE WHERE id = 'vonderleyen';

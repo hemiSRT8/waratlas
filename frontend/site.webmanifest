@@ -1,0 +1,14 @@
+{
+  "name": "ATLAS — Artificial Intelligence Tracking & Analysis System",
+  "short_name": "ATLAS",
+  "description": "A live map of global power: alliance blocs, leaders, wars, armies and nuclear arsenals.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#03060c",
+  "theme_color": "#03060c",
+  "icons": [
+    { "src": "assets/favicon.png", "sizes": "64x64", "type": "image/png" },
+    { "src": "assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

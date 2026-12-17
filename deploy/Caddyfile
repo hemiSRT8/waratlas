@@ -1,0 +1,12 @@
+# HTTPS для atlaswatch.ai: сертифікат Caddy отримує й оновлює сам (потрібні DNS A/AAAA-записи на сервер і відкриті 80/443).
+atlaswatch.ai {
+	encode zstd gzip
+	# решта заголовків безпеки (CSP тощо) — у nginx: deploy/security-headers.conf; тут лише те, що має сенс тільки з HTTPS
+	header Strict-Transport-Security "max-age=31536000; includeSubDomains"
+	reverse_proxy web:80
+}
+
+# www → без www (одна канонічна адреса для пошуку)
+www.atlaswatch.ai {
+	redir https://atlaswatch.ai{uri} permanent
+}

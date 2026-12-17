@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: war-atlas
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/waratlas}
+    username: ${DB_USER:waratlas}
+    password: ${DB_PASSWORD:change-me}
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: ${PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+waratlas:
+  cors-origins: ${CORS_ORIGINS:http://localhost:5173,http://localhost:8000}
+  storage:
+    endpoint: ${S3_ENDPOINT:http://localhost:9000}
+    access-key: ${S3_ACCESS_KEY:waratlas}
+    secret-key: ${S3_SECRET_KEY:change-me-too}
+    bucket: ${S3_BUCKET:war-atlas}
